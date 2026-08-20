@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Cambridge Syllabus</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f4f9; margin: 0; padding: 20px; color: #333; }
+  h1 { font-size: 1.4rem; text-align: center; color: #1e3a8a; margin-bottom: 10px; }
+  .progress-container { background: #e0e0e0; border-radius: 10px; height: 12px; width: 100%; margin-bottom: 20px; overflow: hidden; }
+  .progress-bar { background: #1e3a8a; height: 100%; width: 0%; transition: width 0.4s ease; }
+  .week-card { background: white; border-radius: 10px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: flex; align-items: flex-start; gap: 12px; transition: opacity 0.3s; }
+  .checkbox { transform: scale(1.4); margin-top: 4px; flex-shrink: 0; accent-color: #1e3a8a; }
+  .content { width: 100%; }
+  .content h2 { margin: 0 0 5px 0; font-size: 1.1rem; color: #111; }
+  .content p { margin: 4px 0; font-size: 0.9rem; color: #444; line-height: 1.4; }
+  .essay-prompt { background: #f0f4f8; padding: 8px; border-radius: 6px; font-size: 0.85rem; color: #222; margin: 8px 0; font-style: italic; border-left: 3px solid #1e3a8a; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .links a { background: #e0e7ff; color: #1e3a8a; text-decoration: none; font-size: 0.75rem; padding: 5px 10px; border-radius: 15px; font-weight: 600; display: inline-block; }
+  .links a:hover { background: #c7d2fe; }
+  .completed { opacity: 0.5; }
+  .completed h2 { text-decoration: line-through; }
+</style>
+</head>
+<body>
+ 
+<h1>Cambridge Political Thought</h1>
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+<div id="app"></div>
+ 
+<script>
+  const syllabus = [
+    {
+      week: 1, title: "The Cambridge Method",
+      text: "<b>Readings:</b> Quentin Skinner (Visions of Politics Vol. 1, Chs 1-4, 6) & Meaning and Understanding in the History of Ideas.",
+      essay: "Discuss: To understand a historical text, we must only seek to understand what its author intended to do in writing it.",
+      links: [{name: "Borrow Skinner (Archive.org)", url: "https://archive.org/search.php?query=quentin%20skinner%20visions%20of%20politics"}]
+    },
+    {
+      week: 2, title: "The Greek Polis",
+      text: "<b>Readings:</b> Plato, The Republic (Bks I, II, IV, VIII, IX) & Aristotle, Politics (Bks I, III, VII).",
+      essay: "How fundamentally do Plato and Aristotle disagree on whether political rule is an unnatural imposition or a natural human telos?",
+      links: [{name: "The Republic (Gutenberg)", url: "https://www.gutenberg.org/ebooks/1497"}, {name: "Politics (Gutenberg)", url: "https://www.gutenberg.org/ebooks/6762"}]
+    },
+    {
+      week: 3, title: "Rome & The Christian State",
+      text: "<b>Readings:</b> St. Augustine, City of God (Bks II, IV, XIX) & Seneca, On Clemency & On Anger.",
+      essay: "Is political clemency an act of justice for the Roman statesman, or an arbitrary expression of power that Augustine's earthly city cannot escape?",
+      links: [{name: "City of God (Gutenberg)", url: "https://www.gutenberg.org/ebooks/3226"}, {name: "Seneca (Wikisource)", url: "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius"}]
+    },
+    {
+      week: 4, title: "Renaissance Realism",
+      text: "<b>Readings:</b> Machiavelli, The Prince & Discourses on Livy (Bk I: 1-18, Bk II: 1-2).",
+      essay: "Can the ruthless advice in The Prince be reconciled historically and linguistically with the defense of republican liberty in the Discourses?",
+      links: [{name: "The Prince (Gutenberg)", url: "https://www.gutenberg.org/ebooks/1232"}, {name: "Discourses (Gutenberg)", url: "https://www.gutenberg.org/ebooks/10827"}]
+    },
+    {
+      week: 5, title: "Absolute Power",
+      text: "<b>Readings:</b> Thomas Hobbes, Leviathan (Introduction, Chs 6, 13–30).",
+      essay: "How does Hobbes weaponize his theory of the human passions (especially fear and pride) to justify an absolute, undivided Sovereign?",
+      links: [{name: "Leviathan (Gutenberg)", url: "https://www.gutenberg.org/ebooks/3207"}]
+    },
+    {
+      week: 6, title: "Property & Resistance",
+      text: "<b>Readings:</b> John Locke, Second Treatise of Government (Chs 1-9, 11-12, 19).",
+      essay: "How radical is Locke's 'right of resistance' in its historical context, and under what precise conditions is the dissolution of government justified?",
+      links: [{name: "Second Treatise (Gutenberg)", url: "https://www.gutenberg.org/ebooks/7370"}]
+    },
+    {
+      week: 7, title: "Morality & The General Will",
+      text: "<b>Readings:</b> Rousseau, The Social Contract (Bks I-II) & Adam Smith, Theory of Moral Sentiments (Part I: 1, Part III: 1-3).",
+      essay: "Contrast Rousseau's 'General Will' with Smith's 'Impartial Spectator.' How does each attempt to solve the problem of human selfishness?",
+      links: [{name: "Social Contract (Gutenberg)", url: "https://www.gutenberg.org/ebooks/46333"}, {name: "Moral Sentiments (Marxists.org)", url: "https://www.marxists.org/reference/archive/smith-adam/works/moral/index.htm"}]
+    },
+    {
+      week: 8, title: "The State as Freedom",
+      text: "<b>Readings:</b> Kant, Perpetual Peace / What is Enlightenment? & Hegel, Philosophy of Right (§§ 257–360).",
+      essay: "Evaluate Hegel's claim that the modern constitutional state is the ultimate realization of concrete human freedom, contrasting it with Kant.",
+      links: [{name: "Kant (Marxists.org)", url: "https://www.marxists.org/reference/subject/ethics/kant/index.htm"}, {name: "Hegel (Marxists.org)", url: "https://www.marxists.org/reference/archive/hegel/works/pr/printro.htm"}]
+    },
+    {
+      week: 9, title: "Conservatism & Tradition",
+      text: "<b>Readings:</b> Edmund Burke, Reflections on the Revolution in France (Pages 1-100).",
+      essay: "How does Burke justify the political utility of historical 'prejudice' over the rational, abstract rights claimed by revolutionaries?",
+      links: [{name: "Reflections (Gutenberg)", url: "https://www.gutenberg.org/ebooks/15679"}]
+    },
+    {
+      week: 10, title: "Liberty & Civil Disobedience",
+      text: "<b>Readings:</b> J.S. Mill, On Liberty (Chs 1-3) & Thoreau, Civil Disobedience & MLK Jr., Letter from Birmingham Jail.",
+      essay: "Where does the boundary lie between Mill's individual liberty and the active, justified civil disobedience championed by Thoreau and King?",
+      links: [{name: "On Liberty (Gutenberg)", url: "https://www.gutenberg.org/ebooks/34901"}, {name: "Thoreau (Gutenberg)", url: "https://www.gutenberg.org/ebooks/71"}, {name: "MLK Jr. (Stanford)", url: "https://kinginstitute.stanford.edu/sites/mlk/files/letterfrombirmingham_wwcw_0.pdf"}]
+    },
+    {
+      week: 11, title: "The Radical Critiques",
+      text: "<b>Readings:</b> Karl Marx, 1844 Manuscripts & Capital (Vol 1, Ch 1) & Nietzsche, Genealogy of Morality (First Essay).",
+      essay: "Contrast Marx's historical materialism with Nietzsche's concept of ressentiment. Which offers a more devastating critique of 19th-century liberal morality?",
+      links: [{name: "Marx (Marxists.org)", url: "https://www.marxists.org/archive/marx/works/1844/manuscripts/preface.htm"}, {name: "Nietzsche (Gutenberg)", url: "https://www.gutenberg.org/ebooks/52263"}]
+    },
+    {
+      week: 12, title: "The MPhil Capstone",
+      text: "<b>Task:</b> Independent Research & Writing Week.",
+      essay: "Choose one niche debate from the previous 11 weeks and draft an original 10,000-word historical thesis utilizing primary sources.",
+      links: []
+    }
+  ];
+ 
+  const app = document.getElementById('app');
+  const progressBar = document.getElementById('progressBar');
+  let progress = {};
+ 
+  // Safety net for Private Browsing Mode
+  try {
+    progress = JSON.parse(localStorage.getItem('cambridgeProgress')) || {};
+  } catch (e) {
+    console.warn("Local storage blocked (likely Private mode). Progress won't save.");
+  }
+ 
+  function updateProgress() {
+    const completedCount = Object.values(progress).filter(Boolean).length;
+    progressBar.style.width = `${(completedCount / 12) * 100}%`;
+    try {
+      localStorage.setItem('cambridgeProgress', JSON.stringify(progress));
+    } catch (e) {
+      // Ignore save error in private mode
+    }
+  }
+ 
+  function toggleCheck(weekNum) {
+    progress[weekNum] = !progress[weekNum];
+    document.getElementById(`card-${weekNum}`).classList.toggle('completed', progress[weekNum]);
+    updateProgress();
+  }
+ 
+  syllabus.forEach(item => {
+    const isChecked = progress[item.week] ? 'checked' : '';
+    const completedClass = progress[item.week] ? 'completed' : '';
+   
+    let linksHtml = '';
+    if (item.links && item.links.length > 0) {
+      linksHtml = '<div class="links">' + item.links.map(link => `<a href="${link.url}" target="_blank">${link.name}</a>`).join('') + '</div>';
+    }
+ 
+    app.innerHTML += `
+      <div class="week-card ${completedClass}" id="card-${item.week}">
+        <input type="checkbox" class="checkbox" ${isChecked} onclick="toggleCheck(${item.week})">
+        <div class="content">
+          <h2>Week ${item.week}: ${item.title}</h2>
+          <p>${item.text}</p>
+          <div class="essay-prompt">${item.essay}</div>
+          ${linksHtml}
+        </div>
+      </div>
+    `;
+  });
+  updateProgress();
+</script>
+</body>
+</html>
